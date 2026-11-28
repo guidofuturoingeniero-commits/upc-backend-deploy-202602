@@ -16,7 +16,7 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/rol")
-@CrossOrigin(AppSettings.URL_CROSS_ORIGIN)
+@CrossOrigin(origins = {AppSettings.URL_CROSS_ORIGIN, AppSettings.URL_CROSS_ORIGIN_RENDER})
 @RequiredArgsConstructor
 public class RolController {
 

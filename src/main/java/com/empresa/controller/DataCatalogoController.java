@@ -24,7 +24,7 @@ import lombok.RequiredArgsConstructor;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/dataCatalogo")
-@CrossOrigin(AppSettings.URL_CROSS_ORIGIN)
+@CrossOrigin(origins = {AppSettings.URL_CROSS_ORIGIN, AppSettings.URL_CROSS_ORIGIN_RENDER})
 public class DataCatalogoController {
 
     private final DataCatalogoService service;

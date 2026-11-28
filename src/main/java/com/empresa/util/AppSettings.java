@@ -3,6 +3,7 @@ package com.empresa.util;
 public class AppSettings {
 
 	public static final String URL_CROSS_ORIGIN = "http://localhost:4200";
+	public static final String URL_CROSS_ORIGIN_RENDER = "https://upc-frotend-deploy-202602.onrender.com";
 
 	public static final int CATALOGO_01_NIVEL_ACADEMICO = 1;      // Pregrado, Postgrado
 	public static final int CATALOGO_02_PERIODO_ACADEMICO = 2;    // 2026-I, 2026-II

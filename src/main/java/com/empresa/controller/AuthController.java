@@ -26,7 +26,7 @@ import lombok.extern.apachecommons.CommonsLog;
 @CommonsLog
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(AppSettings.URL_CROSS_ORIGIN)
+@CrossOrigin(origins = {AppSettings.URL_CROSS_ORIGIN, AppSettings.URL_CROSS_ORIGIN_RENDER})
 @RequiredArgsConstructor
 public class AuthController {
 
