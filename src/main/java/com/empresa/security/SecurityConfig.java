@@ -55,6 +55,7 @@ public class SecurityConfig   {
         		auth -> auth.requestMatchers("/api/auth/**").permitAll()
         					.requestMatchers("/api/dataCatalogo/**").permitAll()
         					.requestMatchers("/api/usuario/**").permitAll()
+                            .requestMatchers("/api/rol/**").permitAll()
         					.requestMatchers("/api/cursos/**").permitAll()
         					.requestMatchers("/api/estudiantes/**").permitAll()
         					.requestMatchers("/api/matriculas/**").permitAll()

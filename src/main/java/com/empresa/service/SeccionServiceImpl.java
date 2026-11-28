@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.empresa.dto.SeccionReporteDto;
 import com.empresa.entity.Seccion;
 import com.empresa.repository.SeccionRepository;
 
@@ -37,5 +38,17 @@ public class SeccionServiceImpl implements SeccionService {
     @Override
     public void eliminarSeccion(Integer id) {
         seccionRepository.deleteById(id);
+    }
+
+    @Override
+    public List<Seccion> consultaPorCursoPeriodo(Integer cursoId, Integer periodoId) {
+        return seccionRepository.consultaPorCursoPeriodo(
+                cursoId == null ? -1 : cursoId,
+                periodoId == null ? -1 : periodoId);
+    }
+
+    @Override
+    public List<SeccionReporteDto> cantidadPorCurso() {
+        return seccionRepository.cantidadPorCurso();
     }
 }

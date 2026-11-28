@@ -11,8 +11,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.empresa.dto.SeccionReporteDto;
 import com.empresa.entity.Seccion;
 import com.empresa.service.SeccionService;
 
@@ -63,5 +65,17 @@ public class SeccionController {
         }
         seccionService.eliminarSeccion(id);
         return ResponseEntity.ok().build();
+    }
+
+    @GetMapping("/consulta")
+    public ResponseEntity<List<Seccion>> consulta(
+            @RequestParam(name = "curso", defaultValue = "-1") Integer cursoId,
+            @RequestParam(name = "periodo", defaultValue = "-1") Integer periodoId) {
+        return ResponseEntity.ok(seccionService.consultaPorCursoPeriodo(cursoId, periodoId));
+    }
+
+    @GetMapping("/grafico/curso")
+    public ResponseEntity<List<SeccionReporteDto>> graficoPorCurso() {
+        return ResponseEntity.ok(seccionService.cantidadPorCurso());
     }
 }
